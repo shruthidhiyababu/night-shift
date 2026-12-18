@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kollywood Heads Up</title>
+<meta name="claude:search" content="A Heads Up style party guessing game for phones, built around Tamil cinema stars from the 1980s to today: heroes, heroines, comedians and villains. One player holds the phone to their forehead while friends act out or describe the name; tilt down or tap right for correct, tilt up or tap left to pass. Styled like a bright Kollywood film poster with marquee lights, magenta and yellow on deep maroon.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0610;--bg2:#430b1c;--pink:#ff2e7e;--gold:#ffcf1f;--ink:#fff4e6;--mute:#e9bfc8;--ok:#19c37d;--no:#ff4d4d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 80% 10%,#7a1030 0,var(--bg) 60%);padding:calc(28px + env(safe-area-inset-top)) 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
+.ta{color:var(--gold);font-weight:800;font-size:18px;margin:0 0 6px}
+.hero h1{font-size:clamp(44px,9vw,84px);color:var(--ink);text-shadow:4px 4px 0 var(--pink)}
+.hero h1 span{color:var(--gold);display:block}
+.hero p{color:var(--mute);max-width:34em;margin:14px 0 0}
+.phone{justify-self:center;width:min(380px,100%);aspect-ratio:2/1;border-radius:30px;background:#0d0205;padding:10px;transform:rotate(-6deg);box-shadow:0 20px 50px #0009,0 0 0 3px #ffffff22}
+.screen{height:100%;border-radius:22px;display:grid;place-items:center;position:relative;overflow:hidden;
+ background:var(--pink);
+ box-shadow:inset 0 0 0 6px var(--gold)}
+.screen::before{content:"";position:absolute;inset:8px;border-radius:16px;background:radial-gradient(circle,#fff6 2px,transparent 3px) 0 0/16px 16px;mask:linear-gradient(#000,#000) top/100% 10px no-repeat,linear-gradient(#000,#000) bottom/100% 10px no-repeat;-webkit-mask:linear-gradient(#000,#000) top/100% 10px no-repeat,linear-gradient(#000,#000) bottom/100% 10px no-repeat}
+.screen b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,7vw,46px);color:#fff;text-shadow:3px 3px 0 #0005;letter-spacing:.5px}
+.screen small{position:absolute;bottom:14px;font-weight:800;font-size:13px;color:#2a0610;background:var(--gold);padding:1px 10px;border-radius:99px}
+.hint{display:flex;justify-content:space-between;width:min(380px,100%);justify-self:center;font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.phone{transform:rotate(-4deg)}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <p class="ta">தமிழ் சினிமா · 1980 – இன்று</p>
+   <h1>Kollywood <span>Heads Up!</span></h1>
+   <p>Hold the phone to your forehead. Your friends act, mimic dialogues and shout clues. You guess the star before the timer runs out.</p>
+  </div>
+  <div>
+   <div class="phone"><div class="screen"><b>Vadivelu</b><small>Comedian · 90s</small></div></div>
+   <div class="hint"><span>◀ Tilt up / tap left: pass</span><span>Tilt down / tap right: correct ▶</span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.setup{padding:26px 0 40px}
+.setup h2{font-size:28px;color:var(--gold);margin:22px 0 10px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.chip{min-height:64px;border-radius:16px;padding:10px 14px;text-align:left;background:var(--bg2);border:2px solid #ffffff1f;display:flex;flex-direction:column;justify-content:center;transition:.15s}
+.chip b{font-size:18px;font-weight:800}
+.chip i{font-style:normal;font-size:13px;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--gold);color:#fff}
+.chip[aria-pressed=true] i{color:#ffe3ec}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg .chip{min-width:96px;align-items:center;text-align:center}
+.go{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.start{background:var(--gold);color:#2a0610;font-family:Anton,Impact,sans-serif;font-size:30px;padding:14px 44px;border-radius:999px;box-shadow:0 6px 0 #b88c00}
+.start:active{transform:translateY(3px);box-shadow:0 3px 0 #b88c00}
+.start:disabled{opacity:.4}
+#count{color:var(--mute)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:34px}
+.how div{background:#ffffff0d;border-radius:16px;padding:14px 16px}
+.how b{color:var(--gold);font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;display:block}
+#tilt{font-size:14px;color:var(--mute);margin-top:22px}
+</style>
+<main class="setup wrap">
+ <h2>Who's in the deck?</h2>
+ <div class="chips" id="cats"></div>
+ <h2>Which era?</h2>
+ <div class="chips" id="eras"></div>
+ <h2>Round time</h2>
+ <div class="seg" id="times"></div>
+ <div class="go"><button class="start" id="start">Start round</button><span id="count"></span></div>
+ <div class="how">
+  <div><b>Forehead</b>Turn the phone sideways and hold it on your forehead, screen facing your friends.</div>
+  <div><b>Got it?</b>Tilt the phone down, or tap the right half of the screen.</div>
+  <div><b>Stuck?</b>Tilt up, or tap the left half, to pass and get the next star.</div>
+ </div>
+ <p id="tilt">Tap controls always work. Tilt controls switch on when your phone shares motion with the page.</p>
+</main>
+
+<style>
+.layer{position:fixed;inset:0;z-index:10;display:none;background:var(--bg);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.layer.on{display:block}
+#play .zone{position:absolute;top:0;bottom:0;width:50%;z-index:1}
+#play .l{left:0}#play .r{right:0}
+.bar{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;z-index:2;pointer-events:none}
+.bar .big{font-size:34px}
+#clock{color:var(--gold)}
+#quit{pointer-events:auto;background:#ffffff1a;border-radius:99px;padding:6px 16px;font-size:15px;font-weight:600}
+.stage{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:radial-gradient(90% 80% at 50% 50%,#7a1030,var(--bg))}
+#card{width:90vw;height:58vh;display:grid;place-items:center;text-align:center;font-family:Anton,Impact,sans-serif;line-height:1.02;color:#fff;text-shadow:4px 4px 0 var(--pink);overflow:hidden;word-break:keep-all;overflow-wrap:normal}
+#tag{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-weight:800;color:var(--gold);font-size:18px}
+.side{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));font-size:14px;font-weight:600;color:#ffffff80}
+.side.a{left:20px}.side.b{right:20px}
+#flash{position:absolute;inset:0;display:none;place-items:center;font-family:Anton,Impact,sans-serif;font-size:min(20vw,140px);color:#fff;z-index:3}
+#flash.ok{display:grid;background:var(--ok)}#flash.no{display:grid;background:var(--no)}
+#ready{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:var(--pink);z-index:4;padding:20px}
+#ready.on{display:grid}
+#ready .big{font-size:min(36vw,220px);color:#fff;text-shadow:6px 6px 0 #0004}
+#ready p{font-weight:800;font-size:22px;margin:0;color:#2a0610}
+#rot{display:none;font-size:15px;font-weight:600;margin-top:6px;color:#2a0610}
+@media (orientation:portrait){#rot{display:block}}
+</style>
+<section class="layer" id="play" aria-label="Game">
+ <div class="stage"><div id="card"></div></div>
+ <div class="bar"><span class="big" id="score">0</span><span class="big" id="clock">60</span><button id="quit">End</button></div>
+ <div id="tag"></div>
+ <span class="side a">◀ Pass</span><span class="side b">Correct ▶</span>
+ <button class="zone l" id="zpass" aria-label="Pass"></button>
+ <button class="zone r" id="zok" aria-label="Correct"></button>
+ <div id="flash"></div>
+ <div id="ready"><div><p>Put it on your forehead!</p><div class="big" id="cd">3</div><p id="rot">Turn the phone sideways</p></div></div>
+</section>
+
+<style>
+#end{overflow-y:auto;padding:calc(24px + env(safe-area-inset-top)) 0 40px;background:radial-gradient(100% 70% at 50% 0,#7a1030,var(--bg))}
+#end .top{text-align:center}
+#end .big{font-size:clamp(80px,22vw,150px);color:var(--gold);text-shadow:5px 5px 0 var(--pink)}
+#end h2{font-size:30px}
+#verdict{color:var(--mute);margin:4px 0 18px}
+.res{list-style:none;padding:0;margin:20px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;max-width:900px}
+.res li{padding:10px 14px;border-radius:12px;font-weight:600;display:flex;gap:10px;align-items:center}
+.res .y{background:#19c37d26;color:#c9ffe5}.res .n{background:#ffffff0f;color:#ffffffa0}
+.res span{font-weight:800}
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.ghost{border:2px solid #ffffff40;border-radius:999px;padding:12px 26px;font-weight:800}
+</style>
+<section class="layer" id="end" aria-label="Results">
+ <div class="wrap">
+  <div class="top">
+   <h2>Final score</h2>
+   <div class="big" id="final">0</div>
+   <p id="verdict"></p>
+   <div class="row"><button class="start" id="again">Play again</button><button class="ghost" id="home">Change deck</button></div>
+  </div>
+  <ul class="res" id="list"></ul>
+ </div>
+</section>
+
+<script>
+{
+// Era keys: e80 = 1980s, e90 = 1990s, e00 = 2000s, now = 2010s to today
+const D={
+ hero:{l:'Heroes',
+  e80:['Rajinikanth','Kamal Haasan','Vijayakanth','Sathyaraj','Karthik','Prabhu','Mohan','Sivaji Ganesan','Sivakumar','Ramarajan','K. Bhagyaraj','Pandiarajan','T. Rajendar','Murali','Arjun','Ramki','Rahman','Pandiyan','Suresh'],
+  e90:['Ajith Kumar','Vijay','Sarathkumar','Prashanth','Arvind Swamy','Prabhu Deva','R. Parthiban','Abbas','Vikram','Suriya','Napoleon','Vineeth','Anand Babu'],
+  e00:['Madhavan','Dhanush','Silambarasan (Simbu)','Jayam Ravi','Vishal','Arya','Bharath','Jiiva','Karthi','Srikanth','Shaam','Prasanna','Jeevan','Siddharth','Jai','Nakul','Sasikumar','Sundar C','Raghava Lawrence','Shanthnu'],
+  now:['Sivakarthikeyan','Vijay Sethupathi','Udhayanidhi Stalin','Vikram Prabhu','Atharvaa','Gautham Karthik','Kavin','Harish Kalyan','Ashok Selvan','Arun Vijay','Vishnu Vishal','G. V. Prakash Kumar','Hiphop Tamizha Adhi','Pradeep Ranganathan','Manikandan','Arulnithi','Kathir','Soori','Santhanam','RJ Balaji','Dhruv Vikram']},
+ heroine:{l:'Heroines',
+  e80:['Sridevi','Radha','Ambika','Revathi','Suhasini','Nadhiya','Amala','Raadhika','Saritha','Urvashi','Seetha','Gouthami','Bhanupriya','Shobana','Silk Smitha','Sripriya','Lakshmi','Rupini'],
+  e90:['Meena','Roja','Khushbu','Nagma','Simran','Jyothika','Rambha','Devayani','Kousalya','Sanghavi','Manisha Koirala','Madhoo','Heera','Ramya Krishnan','Sukanya','Kanaka','Aishwarya Rai','Suvalakshmi','Sangeetha'],
+  e00:['Trisha','Asin','Nayanthara','Shriya Saran','Laila','Sneha','Bhavana','Gopika','Sadha','Meera Jasmine','Reemma Sen','Tamannaah','Anushka Shetty','Genelia','Namitha','Priyamani','Kajal Aggarwal','Andrea Jeremiah','Sandhya','Pooja Umashankar','Kiran Rathod'],
+  now:['Samantha','Keerthy Suresh','Aishwarya Rajesh','Sai Pallavi','Hansika Motwani','Lakshmi Menon','Anjali','Sri Divya','Priya Bhavani Shankar','Rashmika Mandanna','Pooja Hegde','Nivetha Pethuraj','Raashii Khanna','Malavika Mohanan','Aditi Shankar','Kalyani Priyadarshan','Ivana','Amala Paul','Shruti Haasan','Dushara Vijayan','Anupama Parameswaran','Regina Cassandra','Tanya Ravichandran','Nikki Galrani']},
+ comedy:{l:'Comedians',
+  e80:['Goundamani','Senthil','Janagaraj','S. S. Chandran','Vennira Aadai Moorthy','Loose Mohan','Thengai Srinivasan','Surulirajan','Manorama','Kovai Sarala','Charlie','Chinni Jayanth','Y. G. Mahendran','Delhi Ganesh','Kumarimuthu'],
+  e90:['Vadivelu','Vivek','Dhamu','Mayilsamy','Vaiyapuri','Pandu','Crazy Mohan','Manobala','Livingston','Pandiarajan'],
+  e00:['Santhanam','Ganja Karuppu','Singamuthu','M. S. Bhaskar','Thambi Ramaiah','Karunas','Sathyan','Premgi Amaren','Black Pandi','Paravai Muniyamma','Kadhal Sukumar'],
+  now:['Yogi Babu','Soori','Sathish','Robo Shankar','Redin Kingsley','Bala Saravanan','RJ Balaji','Karunakaran','VTV Ganesh','Kaali Venkat','Munishkanth','Motta Rajendran','Chaams','Power Star Srinivasan','Sendrayan','Pugazh','Vidyullekha Raman','KPY Bala']},
+ villain:{l:'Villains',
+  e80:['M. N. Nambiar','Sathyaraj','Raghuvaran','Radha Ravi','Charan Raj','Vinu Chakravarthy','Nassar','Kitty','Captain Raju','Salim Ghouse','Malaysia Vasudevan','Senthamarai'],
+  e90:['Prakash Raj','Anandaraj','Mansoor Ali Khan','Ponnambalam','Napoleon','Ramya Krishnan','Thalaivasal Vijay','Mohan Raj','Rami Reddy','Kazan Khan','Riyaz Khan'],
+  e00:['Pasupathy','Ashish Vidyarthi','Kota Srinivasa Rao','Sayaji Shinde','Pradeep Rawat','Kalabhavan Mani','Daniel Balaji','Sampath Raj','Kishore','Lal','Suman','Atul Kulkarni'],
+  now:['Fahadh Faasil','S. J. Suryah','Arvind Swamy','Vidyut Jammwal','Vinayakan','Sanjay Dutt','Arjun Das','Varalaxmi Sarathkumar','Nawazuddin Siddiqui','Vivek Oberoi','Jagapathi Babu','Mysskin','Akshay Kumar','Abhimanyu Singh','Harish Uthaman','Vinay Rai','John Vijay','Bobby Simha','Neil Nitin Mukesh','Johnny Tri Nguyen','Vijay Sethupathi','Anurag Kashyap']}
+};
+const ERAS={e80:'80s',e90:'90s',e00:'2000s',now:'2010s – now'};
+const ROLE={hero:'Hero',heroine:'Heroine',comedy:'Comedian',villain:'Villain'};
+const TIMES=[45,60,90,120];
+const $=id=>document.getElementById(id);
+
+let S={cats:Object.keys(D),eras:Object.keys(ERAS),time:60};
+let cdT=0,deck=[],res=[],score=0,mode='home',endAt=0,lock=false,armed=false,tiltOK=false,raf=0,actx=null,lastTick=-1,wake=null,cur=null;
+
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function pool(){
+ const seen=new Map(),out=[];
+ for(const c of S.cats)for(const e of S.eras)for(const n of D[c][e]||[]){
+  if(seen.has(n))continue;seen.set(n,1);out.push({n,c,e});
+ }
+ return out;
+}
+function drawSetup(){
+ const cnt=(c,e)=>e?Object.keys(D).reduce((a,k)=>a+(D[k][e]||[]).length,0):Object.keys(ERAS).reduce((a,k)=>a+D[c][k].length,0);
+ $('cats').innerHTML=Object.keys(D).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${S.cats.includes(k)}"><b>${D[k].l}</b><i>${cnt(k)} stars</i></button>`).join('');
+ $('eras').innerHTML=Object.keys(ERAS).map(k=>`<button class="chip" data-e="${k}" aria-pressed="${S.eras.includes(k)}"><b>${ERAS[k]}</b><i>${cnt(null,k)} names</i></button>`).join('');
+ $('times').innerHTML=TIMES.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${S.time===t}"><b>${t}s</b></button>`).join('');
+ const n=pool().length;
+ $('count').textContent=n?`${n} stars in your deck`:'Pick at least one group and one era';
+ $('start').disabled=!n;
+ store.set('khu-settings',S);
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;S.cats=S.cats.includes(k)?S.cats.filter(x=>x!==k):[...S.cats,k];drawSetup()});
+$('eras').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const k=b.dataset.e;S.eras=S.eras.includes(k)?S.eras.filter(x=>x!==k):[...S.eras,k];drawSetup()});
+$('times').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.time=+b.dataset.t;drawSetup()});
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildDeck(){
+ const recent=new Set(store.get('khu-recent',[]));
+ const all=shuffle(pool());
+ deck=[...all.filter(x=>!recent.has(x.n)),...all.filter(x=>recent.has(x.n))];
+}
+
+// sound + buzz
+function beep(f,d,type='sine',v=.25){if(!actx)return;try{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+
+function show(id){for(const l of document.querySelectorAll('.layer'))l.classList.toggle('on',l.id===id);document.body.style.overflow=id?'hidden':''}
+
+function fit(){
+ const el=$('card');let s=Math.min(innerWidth*.15,innerHeight*.26);
+ el.style.fontSize=s+'px';
+ while((el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1)&&s>20){s-=3;el.style.fontSize=s+'px'}
+}
+function next(){
+ if(!deck.length)buildDeck();
+ cur=deck.shift();
+ $('card').textContent=cur.n;
+ $('tag').textContent=`${ROLE[cur.c]} · ${ERAS[cur.e]}`;
+ fit();
+}
+
+async function start(){
+ // these must run inside the tap
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}
+ try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}
+ try{const p=document.documentElement.requestFullscreen?.();p&&p.then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>{})}catch(e){}
+ try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
+ buildDeck();res=[];score=0;$('score').textContent=0;$('clock').textContent=S.time;
+ mode='ready';show('play');$('ready').classList.add('on');$('card').textContent='';$('tag').textContent='';
+ let n=3;$('cd').textContent=n;beep(520,.15);
+ clearInterval(cdT);cdT=setInterval(()=>{n--;if(n>0){$('cd').textContent=n;beep(520,.15)}else{clearInterval(cdT);go()}},900);
+}
+function go(){
+ $('ready').classList.remove('on');beep(880,.3,'triangle');
+ mode='play';armed=false;lock=false;lastTick=-1;
+ endAt=performance.now()+S.time*1000;next();tick();
+}
+function tick(){
+ if(mode!=='play')return;
+ const left=Math.max(0,Math.ceil((endAt-performance.now())/1000));
+ $('clock').textContent=left;
+ if(left<=5&&left>0&&left!==lastTick){lastTick=left;beep(1000,.08,'square',.12)}
+ if(left<=0){finish();return}
+ raf=requestAnimationFrame(tick);
+}
+function mark(ok){
+ if(mode!=='play'||lock||!cur)return;
+ lock=true;res.push({n:cur.n,ok});
+ if(ok){score++;$('score').textContent=score;beep(660,.12,'triangle');setTimeout(()=>beep(990,.18,'triangle'),110);buzz(60)}
+ else{beep(220,.25,'sawtooth',.15);buzz([40,60,40])}
+ const f=$('flash');f.className=ok?'ok':'no';f.textContent=ok?'Correct!':'Pass';
+ setTimeout(()=>{f.className='';f.textContent='';if(mode==='play'){next();lock=false}},650);
+}
+function finish(){
+ if(mode!=='play'&&mode!=='ready')return;
+ mode='end';cancelAnimationFrame(raf);
+ if(cur&&!lock)res.push({n:cur.n,ok:false,last:true});
+ beep(330,.2);setTimeout(()=>beep(262,.4),200);buzz(300);
+ const recent=[...res.map(r=>r.n),...store.get('khu-recent',[])].slice(0,180);store.set('khu-recent',recent);
+ try{wake&&wake.release();wake=null}catch(e){}
+ try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+ $('final').textContent=score;
+ const v=score>=15?'Thalaivar level! Superstar performance.':score>=10?'Mass! The theatre is whistling.':score>=5?'Decent box office. Go for a sequel!':'Flop this time. Rematch?';
+ $('verdict').textContent=`${v} ${res.filter(r=>!r.ok).length} passed.`;
+ $('list').innerHTML=res.map(r=>`<li class="${r.ok?'y':'n'}"><span>${r.ok?'✓':'✗'}</span>${r.n.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}</li>`).join('');
+ show('end');$('end').scrollTop=0;
+}
+
+$('start').addEventListener('click',start);
+$('again').addEventListener('click',start);
+$('home').addEventListener('click',()=>{mode='home';show(null)});
+$('quit').addEventListener('click',e=>{e.stopPropagation();if(mode==='ready'){clearInterval(cdT);mode='home';show(null);$('ready').classList.remove('on');return}finish()});
+$('zok').addEventListener('click',()=>mark(true));
+$('zpass').addEventListener('click',()=>mark(false));
+addEventListener('keydown',e=>{if(mode!=='play')return;if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();mark(true)}else if(e.key==='ArrowLeft'){e.preventDefault();mark(false)}});
+addEventListener('resize',()=>{if(mode==='play')fit()});
+
+// Tilt: how much the screen faces up (+1) or down (-1)
+addEventListener('deviceorientation',e=>{
+ if(e.beta==null||e.gamma==null)return;
+ if(!tiltOK){tiltOK=true;$('tilt').textContent='Tilt controls are on: tilt down for correct, up to pass. Tapping still works too.'}
+ if(mode!=='play'||lock)return;
+ const r=Math.PI/180,up=Math.cos(e.beta*r)*Math.cos(e.gamma*r);
+ if(!armed){if(Math.abs(up)<.35)armed=true;return}
+ if(up<-.6){armed=false;mark(true)}else if(up>.6){armed=false;mark(false)}
+});
+
+function boot(d){
+ const saved=d&&d.cats?d:store.get('khu-settings',null);
+ if(saved&&Array.isArray(saved.cats)&&Array.isArray(saved.eras))S={cats:saved.cats.filter(k=>D[k]),eras:saved.eras.filter(k=>ERAS[k]),time:TIMES.includes(saved.time)?saved.time:60};
+ drawSetup();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
